@@ -1,0 +1,25 @@
+Fraud Investigation Guidelines
+
+Investigators should evaluate transaction evidence together with behavioral history and network relationships.
+
+Important evidence includes:
+- Transaction amount relative to customer history
+- Transaction velocity
+- Device sharing
+- IP sharing
+- Previous suspicious activity
+- Unusual transaction timing
+- Connected customer accounts
+- Model risk score
+- Anomaly score
+- Network risk
+- Behavioral risk
+- SHAP model contributions
+
+Evidence should be distinguished from inference.
+
+Investigators should avoid treating a single signal as definitive proof of fraud.
+
+Medium-risk events should generally receive additional verification or manual review rather than automatic blocking.
+
+High-risk decisions should be supported by multiple independent signals where possible.

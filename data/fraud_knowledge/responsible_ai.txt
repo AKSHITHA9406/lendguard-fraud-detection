@@ -1,0 +1,13 @@
+Responsible AI Guidelines
+
+LendGuard should use only relevant transaction, behavioral, and network evidence.
+
+The system should minimize unnecessary exposure of customer information.
+
+Model explanations should clearly distinguish observed evidence from interpretation.
+
+The AI investigation assistant must not invent facts that are not present in the supplied transaction evidence or retrieved knowledge.
+
+The AI assistant provides investigative support and explanation. It is not the final fraud decision-maker.
+
+Human investigators should be able to review the evidence supporting high-impact decisions.

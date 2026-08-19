@@ -1,0 +1,19 @@
+Digital Lending Fraud Typologies
+
+Account Takeover:
+A legitimate customer account may be compromised and used from a new device, IP address, location, or unusual time.
+
+Shared Device Abuse:
+Multiple supposedly independent customer accounts may use the same device. A high number of accounts associated with one device can be a network risk signal.
+
+Velocity Attack:
+An unusually high number of applications or transactions within a short period may indicate automated or coordinated activity.
+
+Behavioral Anomaly:
+A transaction may be suspicious when it significantly deviates from the customer's historical behavior, such as unusually large amounts or unusual activity times.
+
+Synthetic/Application Fraud:
+Suspicious application behavior may include newly created accounts, limited history, unusual infrastructure, and abnormal application patterns.
+
+Fraud Ring:
+Multiple customers may be connected through shared devices, IP addresses, accounts, or other infrastructure. Coordinated relationships can reveal fraud that isolated transaction analysis may miss.

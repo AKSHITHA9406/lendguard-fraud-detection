@@ -1,0 +1,17 @@
+LendGuard Decision Policy
+
+Risk score 0-29:
+LOW RISK
+Recommended decision: APPROVE
+
+Risk score 30-69:
+MEDIUM RISK
+Recommended decision: REVIEW
+Possible action: Step-up verification or manual investigation
+
+Risk score 70-100:
+HIGH RISK
+Recommended decision: BLOCK
+Possible action: Block transaction and investigate
+
+The AI investigation assistant must not change or override the decision produced by the LendGuard risk engine.
