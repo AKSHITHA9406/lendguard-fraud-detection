@@ -46,3 +46,85 @@ app.include_router(fraud_router)
 app.include_router(dashboard_router)
 app.include_router(network_router)
 app.include_router(investigation_router)
+
+import logging
+import time
+import uuid
+
+from fastapi import Request
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format=(
+        "%(asctime)s "
+        "%(levelname)s "
+        "%(name)s "
+        "%(message)s"
+    )
+)
+
+logger = logging.getLogger(
+    "lendguard.api"
+)
+
+
+@app.middleware("http")
+async def request_logging_middleware(
+    request: Request,
+    call_next
+):
+
+    request_id = str(
+        uuid.uuid4()
+    )
+
+    start = time.perf_counter()
+
+    try:
+
+        response = await call_next(
+            request
+        )
+
+        elapsed = (
+            time.perf_counter() - start
+        )
+
+        logger.info(
+            "request_id=%s "
+            "method=%s "
+            "path=%s "
+            "status=%s "
+            "latency_ms=%.2f",
+            request_id,
+            request.method,
+            request.url.path,
+            response.status_code,
+            elapsed * 1000
+        )
+
+        response.headers[
+            "X-Request-ID"
+        ] = request_id
+
+        return response
+
+    except Exception:
+
+        elapsed = (
+            time.perf_counter() - start
+        )
+
+        logger.exception(
+            "request_id=%s "
+            "method=%s "
+            "path=%s "
+            "latency_ms=%.2f",
+            request_id,
+            request.method,
+            request.url.path,
+            elapsed * 1000
+        )
+
+        raise
